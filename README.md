@@ -2,29 +2,31 @@
 
 Aplicación de escritorio en Java Swing para presentar eventos y simular la venta de boletas para conciertos en Cali. Proyecto académico.
 
-## Descargar y ejecutar
+## Estado de esta publicación
 
-Descarga [CaliVentas.jar](CaliVentas.jar). Requiere Java 8 o posterior. Ejecuta con doble clic o con `java -jar CaliVentas.jar`.
+El repositorio contiene los archivos fuente Java y documentación básica. El JAR compilado, los afiches y las fuentes tipográficas no están incluidos todavía, así que esta publicación aún no puede ejecutarse por sí sola. La compilación requiere esos recursos dentro de `src/recursos`.
+
+## Acceso de demostración
 
 Usuario `Operario`, contraseña `Caliventas`.
 
-## Funciones implementadas
+## Funciones implementadas en el código fuente
 
-- Acceso de operario y ventana principal con las pestañas Eventos, Comprar y Cerrar sesión.
-- Carrusel de tres afiches, eventos con fechas y precios de demostración.
-- Compra con primer nombre, primer apellido, cédula, evento y cantidad.
-- Nombre y apellido admiten solo letras, incluidas tildes y ñ. Cédula admite solo dígitos del 0 al 9.
-- Máximo acumulado de tres boletas por cédula durante la ejecución. El cupo y el historial sobreviven al cierre de sesión, se reinician al cerrar CaliVentas.
-- Pago simulado con selección de débito o crédito y resumen de compra.
-- Historial de compras confirmadas en memoria, consultable desde Comprar > Ver historial.
+- Acceso del operario y ventana principal con las pestañas Eventos, Comprar y Cerrar sesión.
+- Carrusel para tres afiches de eventos con fechas y precios de demostración.
+- Formulario con primer nombre, primer apellido, cédula, evento y cantidad de boletas.
+- Nombre y apellido admiten letras Unicode, incluidas tildes y ñ. No permiten espacios, números ni signos. La cédula solo admite dígitos ASCII del 0 al 9.
+- Límite de tres boletas acumuladas por cédula durante la ejecución. El cupo y el historial se conservan al cerrar sesión, y se reinician al cerrar la aplicación.
+- Selección de tarjeta débito o crédito tras validar el formulario, confirmación simulada y resumen de compra.
+- Historial en memoria de las compras confirmadas, consultable en Comprar > Ver historial.
 
 ## Limitaciones
 
-Es un prototipo académico de escritorio. Fechas, precios e imágenes son datos de demostración. No hay conexión con bancos, pasarela de pago, inventario ni servicios externos. La autenticación usa credenciales de demostración incluidas en el código. El historial y el límite por cédula solo se conservan durante la ejecución del programa. El proyecto Swing no es un sitio web.
+Es un prototipo académico de escritorio. Las fechas, precios y eventos son datos de demostración y deben confirmarse antes de usarlos en una venta real. El pago es simulado, sin conexión a bancos, pasarelas, inventario ni servicios externos. El acceso usa credenciales de demostración definidas en el código. El historial y el límite por cédula no se guardan al cerrar la aplicación. Swing es una tecnología de escritorio, por lo que GitHub no aloja esta aplicación como página web.
 
-## Compilar
+## Compilar cuando estén disponibles los recursos
 
-Requiere un JDK. Desde esta carpeta ejecuta en PowerShell:
+Se requiere un JDK. Con los archivos de imagen y fuentes tipográficas en `src/recursos`, ejecuta PowerShell desde la carpeta del proyecto:
 
 ```powershell
 New-Item -ItemType Directory -Force clases | Out-Null
@@ -33,4 +35,4 @@ jar cfe CaliVentas.jar Main -C clases . -C src recursos
 java -jar CaliVentas.jar
 ```
 
-Las fuentes Java están en `src`, los afiches y fuentes tipográficas en `src/recursos`. Las licencias de las fuentes están junto a cada archivo.
+Los permisos de uso de las fuentes tipográficas se documentan en los archivos de licencia incluidos en `src/recursos/fuentes`.
