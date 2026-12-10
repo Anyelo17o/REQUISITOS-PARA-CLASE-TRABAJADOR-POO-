@@ -1,0 +1,55 @@
+CALIVENTAS · PROYECTO JAVA SWING
+
+Consulta README.md para la descripción de funciones, estado y limitaciones.
+
+EJECUTAR EN WINDOWS
+1. Extrae toda la carpeta CaliVentas del ZIP.
+2. Con Java instalado, abre CaliVentas.jar con doble clic.
+   También puedes abrir PowerShell en esa carpeta y ejecutar:
+   java -jar CaliVentas.jar
+
+PROBAR EL PROTOTIPO
+Usuario: Operario
+Contraseña: Caliventas
+En Eventos, usa Anterior y Siguiente para recorrer los tres afiches de demostración.
+En Comprar, ingresa el primer nombre, el primer apellido y la cédula, y selecciona
+el evento y la cantidad. Pulsa Registrar datos, elige débito o crédito y confirma.
+El nombre y el apellido deben contener solo letras, incluidas tildes y ñ.
+La cédula debe contener solo dígitos del 0 al 9.
+El área de resumen muestra la información de la compra simulada.
+El tope es de tres boletas en total por cédula mientras la aplicación esté abierta,
+incluso en compras separadas y después de cerrar sesión y volver a entrar.
+Para consultar las compras confirmadas, usa Comprar > Ver historial.
+Cerrar sesión vuelve al ingreso y conserva el historial y los cupos en memoria.
+Al cerrar la aplicación, se descartan las compras y los cupos se reinician.
+
+ABRIR Y MODIFICAR EL CODIGO
+En NetBeans, crea un proyecto «Java with Ant > Java Project with Existing Sources».
+En el paso de fuentes, agrega la carpeta src que viene en este ZIP.
+Selecciona Main como clase principal al ejecutar.
+También puedes copiar el contenido de src al paquete de fuentes de un proyecto Java
+Swing existente y elegir Main como inicio. Conserva la carpeta recursos dentro de src.
+
+ARCHIVOS EN ORDEN DE LECTURA
+src/Main.java                         Inicia LoginView y su controlador.
+src/modelo/Evento.java                Guarda nombre, fecha, precio y afiche de cada evento.
+src/modelo/RegistroVentas.java        Conserva los cupos y las compras en memoria.
+src/vista/VentanaView.java            Comparte colores, fuentes, escala y botones.
+src/vista/LoginView.java              Usuario, contraseña y botón de ingreso.
+src/controlador/LoginController.java  Valida el ingreso y abre la segunda ventana.
+src/vista/PrincipalView.java          Pestañas Eventos, Comprar y Cerrar sesión.
+src/controlador/PrincipalController.java
+src/vista/EventosView.java            Carrusel de los tres afiches.
+src/controlador/EventosController.java
+src/vista/ComprarView.java            Formulario, medios de pago y resumen de la compra.
+src/controlador/ComprarController.java
+src/recursos/                         Imágenes, fuentes y licencias.
+
+RECOMPILAR DESDE POWERSHELL CON UN JDK
+Ubícate dentro de la carpeta CaliVentas y ejecuta las siguientes líneas.
+La última línea abre la aplicación actualizada.
+
+New-Item -ItemType Directory -Force clases | Out-Null
+javac -encoding UTF-8 -d clases -sourcepath src src/Main.java
+jar cfe CaliVentas.jar Main -C clases . -C src recursos
+java -jar CaliVentas.jar
