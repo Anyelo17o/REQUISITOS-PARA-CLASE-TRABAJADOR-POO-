@@ -11,9 +11,9 @@ import java.util.Objects;
 
 public class VentanaView extends JFrame {
 
-    protected static final Color AZUL = new Color(91, 145, 225);
-    protected static final Color ROJO = new Color(215, 94, 94);
-    protected static final Color FONDO = new Color(181, 182, 181);
+    protected static final Color AZUL = Paleta.MORADO;
+    protected static final Color ROJO = Paleta.CORAL;
+    protected static final Color FONDO = Paleta.FONDO;
     protected static final Font TITULOS = cargarFuente("holtwoodonesc");
     protected static final Font INGRESO = cargarFuente("inter");
     protected static final Font SESION = cargarFuente("hindsiliguri");
@@ -42,7 +42,7 @@ public class VentanaView extends JFrame {
 
         JLabel lblTitulo = new JLabel("CaliVentas", SwingConstants.CENTER);
         lblTitulo.setFont(fuente(TITULOS, 36));
-        lblTitulo.setForeground(Color.BLACK);
+        lblTitulo.setForeground(Paleta.MORADO);
         colocar(lblTitulo, 77, 64, 285, 58);
     }
 

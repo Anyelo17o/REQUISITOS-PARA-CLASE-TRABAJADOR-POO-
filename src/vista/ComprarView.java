@@ -23,6 +23,7 @@ public class ComprarView extends JPanel {
 
     public ComprarView(Evento[] eventos) {
         super(new BorderLayout(16, 12));
+        setBackground(Paleta.FONDO);
         setBorder(BorderFactory.createEmptyBorder(16, 16, 16, 16));
 
         cmbEvento = new JComboBox<>(eventos);
@@ -31,7 +32,9 @@ public class ComprarView extends JPanel {
             cmbCantidad.addItem(cantidad);
         }
         JPanel formulario = new JPanel(new GridBagLayout());
-        formulario.setBorder(BorderFactory.createTitledBorder("Datos del cliente"));
+        formulario.setBackground(Paleta.PANEL);
+        formulario.setBorder(BorderFactory.createTitledBorder(
+                BorderFactory.createLineBorder(Paleta.AMARILLO, 2), "Datos del cliente"));
         agregarCampo(formulario, "Primer nombre", txtNombre, 0);
         agregarCampo(formulario, "Primer apellido", txtApellido, 1);
         agregarCampo(formulario, "Cédula", txtCedula, 2);
@@ -39,35 +42,55 @@ public class ComprarView extends JPanel {
         agregarCampo(formulario, "Cantidad de boletas", cmbCantidad, 4);
 
         JPanel acciones = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        acciones.setBackground(Paleta.PANEL);
+        Paleta.estilizarBoton(btnRegistrar, Paleta.TURQUESA, Color.WHITE);
+        Paleta.estilizarBoton(btnEditar, Paleta.LILA, Color.WHITE);
         acciones.add(btnRegistrar);
         acciones.add(btnEditar);
 
         JPanel datos = new JPanel(new BorderLayout());
+        datos.setBackground(Paleta.FONDO);
         datos.add(formulario, BorderLayout.CENTER);
         datos.add(acciones, BorderLayout.SOUTH);
         JPanel captura = new JPanel(new BorderLayout());
+        captura.setBackground(Paleta.FONDO);
         captura.add(datos, BorderLayout.NORTH);
         add(captura, BorderLayout.WEST);
 
         metodosPago.add(rbDebito);
         metodosPago.add(rbCredito);
         JPanel pago = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        pago.setBorder(BorderFactory.createTitledBorder("Medio de pago"));
+        pago.setBackground(Paleta.MORADO);
+        pago.setBorder(BorderFactory.createTitledBorder(
+                BorderFactory.createLineBorder(Paleta.AMARILLO, 2), "Medio de pago",
+                0, 0, null, Color.WHITE));
+        rbDebito.setBackground(Paleta.MORADO);
+        rbCredito.setBackground(Paleta.MORADO);
+        rbDebito.setForeground(Color.WHITE);
+        rbCredito.setForeground(Color.WHITE);
+        Paleta.estilizarBoton(btnConfirmar, Paleta.CORAL, Color.WHITE);
         pago.add(rbDebito);
         pago.add(rbCredito);
         pago.add(btnConfirmar);
         add(pago, BorderLayout.SOUTH);
 
         resumen.setEditable(false);
+        resumen.setBackground(new Color(248, 241, 255));
+        resumen.setForeground(Paleta.TEXTO);
+        resumen.setCaretColor(Paleta.MORADO);
         resumen.setLineWrap(true);
         resumen.setWrapStyleWord(true);
         resumen.setMargin(new Insets(8, 8, 8, 8));
         resumen.getAccessibleContext().setAccessibleName("Resumen de la compra");
         JScrollPane contenedorResumen = new JScrollPane(resumen);
-        contenedorResumen.setBorder(BorderFactory.createTitledBorder("Resumen de la compra"));
+        contenedorResumen.setBorder(BorderFactory.createTitledBorder(
+                BorderFactory.createLineBorder(Paleta.LILA, 2), "Resumen de la compra"));
         JPanel accionesResumen = new JPanel(new FlowLayout(FlowLayout.TRAILING));
+        accionesResumen.setBackground(Paleta.FONDO);
+        Paleta.estilizarBoton(btnHistorial, Paleta.AMARILLO, Paleta.TEXTO);
         accionesResumen.add(btnHistorial);
         JPanel panelResumen = new JPanel(new BorderLayout());
+        panelResumen.setBackground(Paleta.FONDO);
         panelResumen.add(contenedorResumen, BorderLayout.CENTER);
         panelResumen.add(accionesResumen, BorderLayout.SOUTH);
         add(panelResumen, BorderLayout.CENTER);
@@ -101,6 +124,7 @@ public class ComprarView extends JPanel {
 
     private void agregarCampo(JPanel formulario, String texto, JComponent campo, int fila) {
         JLabel etiqueta = new JLabel(texto);
+        etiqueta.setForeground(Paleta.TEXTO);
         etiqueta.setLabelFor(campo);
         GridBagConstraints posicion = new GridBagConstraints();
         posicion.gridy = fila;
@@ -111,6 +135,12 @@ public class ComprarView extends JPanel {
         posicion.gridx = 1;
         posicion.weightx = 1;
         posicion.fill = GridBagConstraints.HORIZONTAL;
+        campo.setForeground(Paleta.TEXTO);
+        campo.setBackground(Color.WHITE);
+        campo.setFont(campo.getFont().deriveFont(14f));
+        campo.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(Paleta.BORDE, 1),
+                BorderFactory.createEmptyBorder(5, 7, 5, 7)));
         formulario.add(campo, posicion);
     }
 }

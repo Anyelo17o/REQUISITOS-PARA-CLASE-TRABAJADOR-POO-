@@ -25,6 +25,8 @@ El acceso de demostración es:
 - Formulario de compra con primer nombre, primer apellido, cédula, evento y cantidad.
 - Validación de nombres con letras Unicode, incluidas tildes y ñ. No permite espacios, números ni signos.
 - Validación de cédula con dígitos ASCII del 0 al 9.
+- La cédula debe tener entre 5 y 10 dígitos. El rango permite números históricos más cortos y limita los números actuales de NUIP a 10 dígitos.
+- Interfaz con colores cálidos, morado, turquesa y coral para diferenciar navegación, acciones y datos.
 - Límite acumulado de tres boletas por cédula durante la ejecución de la aplicación. Se conserva al cerrar sesión y volver a entrar. Al cerrar el programa, los datos en memoria se reinician.
 - Selección excluyente de tarjeta débito o crédito, habilitada después de registrar datos válidos.
 - Confirmación simulada y resumen de cliente, evento, cantidad, total y medio de pago.

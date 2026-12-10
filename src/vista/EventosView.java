@@ -17,6 +17,7 @@ public class EventosView extends JPanel {
 
     public EventosView(Evento[] eventos) {
         super(new BorderLayout(0, 12));
+        setBackground(Paleta.FONDO);
         setBorder(BorderFactory.createEmptyBorder(16, 24, 16, 24));
         totalEventos = eventos.length;
 
@@ -26,6 +27,11 @@ public class EventosView extends JPanel {
         add(tarjetas, BorderLayout.CENTER);
 
         JPanel navegacion = new JPanel(new FlowLayout(FlowLayout.CENTER, 16, 0));
+        navegacion.setBackground(Paleta.FONDO);
+        Paleta.estilizarBoton(btnAnterior, Paleta.MORADO, Color.WHITE);
+        Paleta.estilizarBoton(btnSiguiente, Paleta.TURQUESA, Color.WHITE);
+        posicion.setForeground(Paleta.MORADO);
+        posicion.setFont(posicion.getFont().deriveFont(Font.BOLD, 15f));
         navegacion.add(btnAnterior);
         navegacion.add(posicion);
         navegacion.add(btnSiguiente);
@@ -44,8 +50,13 @@ public class EventosView extends JPanel {
 
     private JPanel crearTarjeta(Evento evento) {
         JPanel tarjeta = new JPanel(new BorderLayout(0, 10));
+        tarjeta.setBackground(Color.WHITE);
+        tarjeta.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(Paleta.AMARILLO, 2),
+                BorderFactory.createEmptyBorder(10, 10, 10, 10)));
         JLabel nombre = new JLabel(evento.getnombre(), SwingConstants.CENTER);
         nombre.setFont(nombre.getFont().deriveFont(Font.BOLD, 22f));
+        nombre.setForeground(Paleta.MORADO);
         tarjeta.add(nombre, BorderLayout.NORTH);
 
         JLabel afiche = new JLabel("", SwingConstants.CENTER);
@@ -65,6 +76,8 @@ public class EventosView extends JPanel {
 
         JLabel detalle = new JLabel(evento.getFechaFormateada() + " · "
                 + Evento.formatearPrecio(evento.getprecio()) + " por boleta", SwingConstants.CENTER);
+        detalle.setForeground(Paleta.CORAL);
+        detalle.setFont(detalle.getFont().deriveFont(Font.BOLD, 15f));
         tarjeta.add(detalle, BorderLayout.SOUTH);
         return tarjeta;
     }

@@ -12,7 +12,7 @@ import vista.ComprarView;
 public class ComprarController {
 
     private static final Pattern SOLO_LETRAS = Pattern.compile("\\p{L}+");
-    private static final Pattern CEDULA_VALIDA = Pattern.compile("[1-9][0-9]*");
+    private static final Pattern CEDULA_VALIDA = Pattern.compile("[0-9]{5,10}");
 
     private final ComprarView vista;
     private final RegistroVentas registro;
@@ -42,7 +42,8 @@ public class ComprarController {
             return;
         }
         if (!CEDULA_VALIDA.matcher(cedula).matches()) {
-            avisarCampo(vista.txtCedula, "Escribe una cédula válida usando solo dígitos del 0 al 9.");
+            avisarCampo(vista.txtCedula,
+                    "La cédula debe tener entre 5 y 10 dígitos, sin letras, espacios ni símbolos.");
             return;
         }
         if (evento == null) {
@@ -96,7 +97,7 @@ public class ComprarController {
     }
 
     private String cedulaRegistrada() {
-        return vista.txtCedula.getText().replaceFirst("^0+", "");
+        return vista.txtCedula.getText();
     }
 
     private String normalizarNombre(String texto) {
