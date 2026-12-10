@@ -1,0 +1,11 @@
+CALIVENTAS · PROYECTO JAVA SWING
+
+Usuario: Operario
+Contraseña: Caliventas
+
+Eventos presenta el carrusel de afiches. Comprar permite registrar nombre, apellido,
+cédula, evento y cantidad, escoger el medio de pago y ver el resumen de la compra.
+El nombre y apellido solo aceptan letras. La cédula solo acepta dígitos.
+Cada persona puede comprar hasta tres boletas acumuladas por cédula mientras CaliVentas
+está abierta. Cerrar sesión conserva el historial en memoria. Cerrar el programa lo reinicia.
+La compra y el pago se simulan. No se envían datos a un banco ni se procesan pagos reales.
